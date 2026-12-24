@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Tasks</title>
+</head>
+<body>
+
+<h1>My Task Management System</h1>
+
+<a href="{% url 'task_create' %}">Create New Task</a>
+
+<hr>
+
+{% for task in tasks %}
+
+    <h3>{{ task.title }}</h3>
+
+    <p>{{ task.description }}</p>
+
+    <p>Priority: {{ task.priority }}</p>
+
+    <p>Status: {{ task.status }}</p>
+
+    <a href="{% url 'task_update' task.pk %}">Edit</a>
+
+    <a href="{% url 'task_delete' task.pk %}">Delete</a>
+
+    <hr>
+
+{% empty %}
+
+    <p>No tasks found!</p>
+
+{% endfor %}
+
+</body>
+</html>
