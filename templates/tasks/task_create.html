@@ -1,12 +1,61 @@
 
-<h1>Create Task</h1>
+{% extends 'tasks/base.html' %}
 
-<form method="POST">
-    {% csrf_token %}
+{% block content %}
 
-    {{ form.as_p }}
+<div class="container mt-4">
 
-    <button type="submit">Save Task</button>
-</form>
+    <div class="row justify-content-center">
 
-<a href="{% url 'task_list' %}">Back</a>
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card shadow-sm border-0 p-4">
+
+                <!-- Header -->
+
+                <div class="mb-4">
+
+                    <h2 class="fw-bold">Create New Task</h2>
+
+                    <p class="text-muted">
+                        Add a new task to your dashboard.
+                    </p>
+
+                </div>
+
+
+                <!-- Task Form -->
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <!-- Buttons -->
+
+                    <div class="d-flex gap-2 mt-4">
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i>
+                            Save Task
+                        </button>
+
+                        <a href="{% url 'task_list' %}"
+                           class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

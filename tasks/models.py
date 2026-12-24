@@ -38,5 +38,13 @@ class Task(models.Model):
 
     updated_at = models.DateTimeField(auto_now=True)
 
+    user = models.ForeignKey(
+        'auth.User',
+        on_delete=models.CASCADE,
+        related_name='tasks',
+        null=True,
+        blank=True,
+    )
+
     def __str__(self):
         return self.title

@@ -1,38 +1,300 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Tasks</title>
-</head>
-<body>
+{% extends 'tasks/base.html' %}
 
-<h1>My Task Management System</h1>
+{% block content %}
 
-<a href="{% url 'task_create' %}">Create New Task</a>
+<div class="container-fluid">
 
-<hr>
+    <!-- Dashboard Header -->
 
-{% for task in tasks %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-    <h3>{{ task.title }}</h3>
+        <div>
+            <h2 class="fw-bold">My Dashboard</h2>
+            <p class="text-muted">Manage your daily tasks</p>
+        </div>
 
-    <p>{{ task.description }}</p>
+        <a href="{% url 'task_create' %}" class="btn btn-primary">
+            + Create Task
+        </a>
 
-    <p>Priority: {{ task.priority }}</p>
+    </div>
 
-    <p>Status: {{ task.status }}</p>
 
-    <a href="{% url 'task_update' task.pk %}">Edit</a>
+    <!-- Dashboard Statistics -->
 
-    <a href="{% url 'task_delete' task.pk %}">Delete</a>
+    <div class="row g-3 mb-4">
 
-    <hr>
+        <div class="col-md-4 col-lg">
 
-{% empty %}
+            <div class="card p-3 shadow-sm border-0">
+                <h6 class="text-muted">Total Tasks</h6>
+                <h2 class="fw-bold">{{ total_tasks }}</h2>
+            </div>
 
-    <p>No tasks found!</p>
+        </div>
 
-{% endfor %}
+        <div class="col-md-4 col-lg">
 
-</body>
-</html>
+            <div class="card p-3 shadow-sm border-0">
+                <h6 class="text-muted">Completed</h6>
+                <h2 class="fw-bold text-success">{{ completed_tasks }}</h2>
+            </div>
+
+        </div>
+
+        <div class="col-md-4 col-lg">
+
+            <div class="card p-3 shadow-sm border-0">
+                <h6 class="text-muted">Pending</h6>
+                <h2 class="fw-bold text-warning">{{ pending_tasks }}</h2>
+            </div>
+
+        </div>
+
+        <div class="col-md-4 col-lg">
+
+            <div class="card p-3 shadow-sm border-0">
+                <h6 class="text-muted">In Progress</h6>
+                <h2 class="fw-bold text-info">{{ progress_tasks }}</h2>
+            </div>
+
+        </div>
+
+        <div class="col-md-4 col-lg">
+
+            <div class="card p-3 shadow-sm border-0">
+                <h6 class="text-muted">High Priority</h6>
+                <h2 class="fw-bold text-danger">{{ high_priority_tasks }}</h2>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Search & Filter -->
+
+    <div class="card p-3 shadow-sm border-0 mb-4">
+
+        <h5 class="mb-3">Search & Filter Tasks</h5>
+
+        <form method="GET" class="row g-2">
+
+            <!-- Search -->
+
+            <div class="col-md-5">
+
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search task..."
+                    value="{{ search }}"
+                >
+
+            </div>
+
+
+            <!-- Status Filter -->
+
+            <div class="col-md-3">
+
+                <select name="status" class="form-select">
+
+                    <option value="">All Status</option>
+
+                    <option value="pending"
+                        {% if selected_status == 'pending' %}selected{% endif %}>
+                        Pending
+                    </option>
+
+                    <option value="in_progress"
+                        {% if selected_status == 'in_progress' %}selected{% endif %}>
+                        In Progress
+                    </option>
+
+                    <option value="completed"
+                        {% if selected_status == 'completed' %}selected{% endif %}>
+                        Completed
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Priority Filter -->
+
+            <div class="col-md-2">
+
+                <select name="priority" class="form-select">
+
+                    <option value="">All Priority</option>
+
+                    <option value="low"
+                        {% if selected_priority == 'low' %}selected{% endif %}>
+                        Low
+                    </option>
+
+                    <option value="medium"
+                        {% if selected_priority == 'medium' %}selected{% endif %}>
+                        Medium
+                    </option>
+
+                    <option value="high"
+                        {% if selected_priority == 'high' %}selected{% endif %}>
+                        High
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="col-md-2">
+
+                <button type="submit" class="btn btn-dark w-100">
+                    Search
+                </button>
+
+            </div>
+
+            <div class="col-12">
+
+                <a href="{% url 'task_list' %}" class="btn btn-outline-secondary btn-sm">
+                    Clear Filters
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- Task List -->
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h4 class="fw-bold">My Tasks</h4>
+
+        <span class="badge bg-secondary">
+            {{ tasks|length }} Tasks Found
+        </span>
+
+    </div>
+
+
+    <div class="row g-3">
+
+        {% for task in tasks %}
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card p-3 shadow-sm border-0 h-100">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <h5 class="fw-bold">
+                            {{ task.title }}
+                        </h5>
+
+                        {% if task.priority == 'high' %}
+
+                            <span class="badge bg-danger">
+                                High
+                            </span>
+
+                        {% elif task.priority == 'medium' %}
+
+                            <span class="badge bg-warning text-dark">
+                                Medium
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-success">
+                                Low
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <p class="text-muted">
+                        {{ task.description|default:"No description" }}
+                    </p>
+
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        {{ task.get_status_display }}
+                    </p>
+
+
+                    <p>
+                        <strong>Deadline:</strong>
+
+                        {{ task.due_date|default:"Not set" }}
+                    </p>
+
+
+                    <div class="mt-auto pt-3">
+
+                        <a
+                            href="{% url 'task_update' task.pk %}"
+                            class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a
+                            href="{% url 'task_delete' task.pk %}"
+                            class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="col-12">
+
+                <div class="alert alert-info">
+                    No tasks found! Create your first task.
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Logout -->
+
+    <div class="mt-5 border-top pt-3">
+
+        <form method="POST" action="{% url 'logout' %}">
+
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-outline-danger">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
